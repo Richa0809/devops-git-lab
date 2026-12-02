@@ -1,2 +1,2 @@
-# GitHub-Practical
-Git branching merging and GitHub Actions practical
+# devops-git-lab
+Git and DevOps practical
