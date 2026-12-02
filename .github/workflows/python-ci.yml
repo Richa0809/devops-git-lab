@@ -1,0 +1,39 @@
+
+name: Python Build and Test
+
+# Run workflow when code is pushed or a pull request is created
+on:
+  push:
+    branches:
+      - development
+
+  pull_request:
+    branches:
+      - development
+
+# Jobs to perform
+jobs:
+  build-and-test:
+
+    # GitHub will provide an Ubuntu virtual machine
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # Step 1: Get the project code
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Step 2: Install Python
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # Step 3: Check Python files for compilation errors
+      - name: Compile Python files
+        run: python -m compileall -q .
+
+      # Step 4: Run all automated tests
+      - name: Run Python tests
+        run: python -m unittest -v
